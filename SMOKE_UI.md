@@ -5,7 +5,7 @@ moved into `@n3rdw1z4rd/core`, and the old packages are being deprecated. This f
 repo needs to change. It was written from a read of the code; nothing here has been changed yet.
 Delete this file in the PR that finishes the work.
 
-Written 2026-12-13, against `main` at `21d8c14`.
+Written 2026-12-13, against `main` at `6e009f3`.
 
 ## Before you start
 
@@ -68,11 +68,13 @@ This repo has an older copy of the `src/ui/` folder that apparatus has.
     which resolves to `true` or `false`.
   - `SeedInput` in `src/ui/controls-dom.tsx:11` → `SeedField({ signal })` (it takes a Signal instead
     of reading the store, and adds a random-seed button).
-  - `Stats` in `src/main.tsx:24` → one `Stat({ label, value, color? })` per value, if the `·`-separated
-    one-line look isn't needed; otherwise keep it until a status bar lands.
-- **Not in core yet** (CONSOLIDATION.md): `Btn` / `ActionBar` (`src/ui/action-bar.tsx`) and `Icon`
-  (`src/ui/icons.tsx`), candidate 3; `SheetGrip` (`src/ui/dock.tsx:14`), candidate 13. Keep them.
-- The brief's `NumberField` for this repo is gone from `controls-dom.tsx`; nothing to replace.
+  - `Stats` in `src/main.tsx:24` → `StatusBar({ inline: true })` with one child per value (it keeps
+    the one-line `·`-separated look), or one `Stat` per value.
+  - `Btn` / `ActionBar` (`src/ui/action-bar.tsx`) → `ActionBar` / `ActionButton` (`hidden` and
+    `state` become Signals, e.g. `Signal.computed(...)`), and `Icon` (`src/ui/icons.tsx`) → `Icon`,
+    with this app's own shapes added by `registerIcons`.
+  - `SheetGrip` (`src/ui/dock.tsx:14`) → `SheetGrip({ fraction: sheetFraction })`, or the whole
+    sheet as `BottomSheet`.
 
 ## 4. Check
 
